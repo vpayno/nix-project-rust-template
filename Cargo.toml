@@ -1,0 +1,19 @@
+[package]
+description = "rust project template "
+edition     = "2024"
+homepage    = "https://codeberg.org/vpayno/nix-project-rust-template"
+license     = "MIT OR Apache-2.0"
+name        = "rust-project-template"
+readme      = "README.md"
+repository  = "https://codeberg.org/vpayno/nix-project-rust-template"
+version     = "20261128.0.0"
+
+authors = [
+  "Victor Payno <vpayno.oss@gmail.com>",
+]
+categories = [
+]
+keywords = [
+]
+
+[dependencies]
