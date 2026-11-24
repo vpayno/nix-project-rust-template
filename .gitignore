@@ -32,3 +32,6 @@ supply-chain/
 
 # rustup
 /.rustup
+
+# direnv
+/.direnv
