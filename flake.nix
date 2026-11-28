@@ -192,6 +192,20 @@
                   inherit pname version name;
                 };
               };
+
+            check-all =
+              let
+                pname = "check-all";
+                inherit version;
+                name = "${pname}-${version}";
+              in
+              {
+                inherit pname version name;
+                meta = pkgs.lib.attrsets.recursiveUpdate metadata {
+                  description = "Script that run all rust checks";
+                  inherit pname version name;
+                };
+              };
           };
 
           mkPureShellApplication =
@@ -492,9 +506,38 @@
                 } | glow --width=0
               '';
             };
+
+            check-all = mkPureShellApplication {
+              name = scriptMetadata.check-all.pname;
+              meta = scriptMetadata.check-all.meta;
+              runtimeInputs =
+                with pkgs;
+                [
+                  coreutils
+                ]
+                ++ [
+                  self'.packages.rust-stable
+                ];
+              text = ''
+                printf "Checking Rust formatting..\n"
+                cargo fmt --all --check
+                printf "Running Clippy...\n"
+                cargo clippy --workspace -- --deny warnings
+                printf "Running tests...\n"
+                cargo test
+              '';
+            };
           };
 
           packageMetadata = {
+            rust-project-template = {
+              pname = "rust-project-template";
+              inherit version;
+              meta = pkgs.lib.attrsets.recursiveUpdate metadata {
+                inherit pname version;
+                mainProgram = "rust-project-template";
+              };
+            };
           };
 
           rustLinuxOnlyPkgs =
@@ -575,6 +618,7 @@
                   yq-go
                 ]
                 ++ (with scripts; [
+                  check-all
                   flake-show-usage
                   flake-show-version
                   tag-list
@@ -608,7 +652,15 @@
               flake-show-version
               tag-list
               tag-release
+              check-all
               ;
+            rust-project-template = pkgs.callPackage ./nix/package.nix {
+              inherit (packageMetadata.rust-project-template)
+                pname
+                version
+                meta
+                ;
+            };
           };
 
           apps = {
@@ -632,6 +684,16 @@
               type = "app";
               program = "${pkgs.lib.getExe scripts.tag-list}";
               meta = scripts.tag-list.meta;
+            };
+            rust-project-template = {
+              type = "app";
+              program = "${pkgs.lib.getExe self'.packages.rust-project-template}";
+              meta = self'.packages.rust-project-template.meta;
+            };
+            checkAll = {
+              type = "app";
+              program = "${pkgs.lib.getExe scripts.check-all}";
+              meta = scripts.check-all.meta;
             };
           };
 
