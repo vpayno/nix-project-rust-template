@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name    = "rust-project-template"
-version = "20261128.0.0"
+name = "rust-project-template"
+version = "20261129.0.0"
