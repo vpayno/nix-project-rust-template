@@ -6,7 +6,7 @@ license     = "MIT OR Apache-2.0"
 name        = "rust-project-template"
 readme      = "README.md"
 repository  = "https://codeberg.org/vpayno/nix-project-rust-template"
-version     = "20261129.0.0"
+version     = "20261202.0.0"
 
 authors = [
   "Victor Payno <vpayno.oss@gmail.com>",

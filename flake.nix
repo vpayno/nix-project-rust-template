@@ -50,7 +50,7 @@
         }:
         let
           pname = "nix-project-rust-template";
-          version = "20261129.0.0";
+          version = "20261202.0.0";
           name = "${pname}-${version}";
 
           flake_repo_url = "github:vpayno/nix-project-rust-template";
