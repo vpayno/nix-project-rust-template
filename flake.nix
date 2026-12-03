@@ -588,6 +588,34 @@
             sccache
           ])
           ++ rustLinuxOnlyPkgs;
+
+          devShellCommonPackages =
+            with pkgs;
+            [
+              bashInteractive
+              clang
+              coreutils
+              diffutils
+              findutils
+              gawk-with-extensions
+              gnugrep
+              gnused
+              jq
+              llvm
+              moreutils
+              openssl_3_5
+              patchutils
+              toml-cli
+              yq-go
+            ]
+            ++ (with scripts; [
+              check-all
+              flake-show-usage
+              flake-show-version
+              tag-list
+              tag-release
+            ])
+            ++ rustDevShellBuildInputs;
         in
         {
           _module.args = {
@@ -598,40 +626,14 @@
 
           devShells = {
             default = pkgs.mkShell rec {
-              packages =
-                with pkgs;
-                [
-                  bashInteractive
-                  clang
-                  coreutils
-                  diffutils
-                  findutils
-                  gawk-with-extensions
-                  gnugrep
-                  gnused
-                  jq
-                  llvm
-                  moreutils
-                  openssl_3_5
-                  patchutils
-                  toml-cli
-                  yq-go
-                ]
-                ++ (with scripts; [
-                  check-all
-                  flake-show-usage
-                  flake-show-version
-                  tag-list
-                  tag-release
-                ])
-                ++ rustDevShellBuildInputs;
+              packages = devShellCommonPackages;
               shellMotd = ''
                 Starting ${name}
                   nix develop ${flake_repo_url}#default shell..
               '';
               shellHook = ''
                 export CARGO_HOME="$PWD/.cargo"
-                export RUSTC_WRAPPER="${pkgs.sccache}/bin/sccache";
+                export RUSTC_WRAPPER="${pkgs.sccache}/bin/sccache"
                 export RUSTUP_HOME="$PWD/.rustup"
                 export RUST_SRC_PATH="${pkgs.rustPlatform.rustLibSrc}"
                 ${pkgs.lib.getExe pkgs.cowsay} "${shellMotd}"
