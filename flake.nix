@@ -642,6 +642,17 @@
                 printf "\n"
               '';
             };
+
+            rust-project-template = self'.packages.rust-project-template.overrideAttrs (oldAttrs: rec {
+              nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ devShellCommonPackages;
+              env = {
+                CARGO_HOME = "$PWD/.cargo";
+                PATH = "${pkgs.lib.makeBinPath nativeBuildInputs}:$PATH";
+                RUSTC_WRAPPER = "${pkgs.sccache}/bin/sccache";
+                RUSTUP_HOME = "$PWD/.rustup";
+                RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+              };
+            });
           };
 
           packages = {
